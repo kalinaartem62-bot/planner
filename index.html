@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мой день: задачи, цели и итоги</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8efed;--card:#fff;--ink:#14232a;--mute:#66797f;--line:#d5e0dd;--acc:#0f7b6c;--accink:#fff;--gold:#c98a00;--red:#d2513c;--soft:#e3f1ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1719;--card:#162226;--ink:#e6f0ee;--mute:#8fa5aa;--line:#26383d;--acc:#3fbfa9;--accink:#08211c;--gold:#e8b23a;--red:#ef7a66;--soft:#1c3336}}
+:root[data-theme="dark"]{--bg:#0e1719;--card:#162226;--ink:#e6f0ee;--mute:#8fa5aa;--line:#26383d;--acc:#3fbfa9;--accink:#08211c;--gold:#e8b23a;--red:#ef7a66;--soft:#1c3336}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 32px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.top h2{flex:1;margin:0;font-size:1.3rem;text-transform:capitalize;min-width:180px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--mute);font-size:.85rem;margin:0 0 12px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.nav{border:1px solid var(--line);background:transparent;border-radius:8px;min-height:36px;min-width:36px;padding:0 10px}
+.nav:hover{background:var(--soft)}
+.fld{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;min-width:0}
+.btn{border:0;background:var(--acc);color:var(--accink);font-weight:500;border-radius:8px;padding:9px 14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row .grow{flex:1 1 130px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.bar.gold i{background:var(--gold)}
+ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.task{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.task input{width:18px;height:18px;accent-color:var(--acc);flex:none}
+.task span{flex:1;overflow-wrap:anywhere}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.x{border:0;background:transparent;color:var(--mute);border-radius:6px;width:28px;height:28px;font-size:1.1rem}
+.x:hover{color:var(--red)}
+.empty{color:var(--mute);font-size:.9rem;margin:0 0 12px}
+textarea{width:100%;min-height:120px;resize:vertical}
+.goal{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.gh{display:flex;align-items:baseline;gap:8px}
+.gh b{flex:1;overflow-wrap:anywhere}
+.nums{display:flex;justify-content:space-between;gap:8px;font-size:.9rem;flex-wrap:wrap}
+.hint{color:var(--mute);font-size:.82rem;margin:2px 0 8px}
+.hint.late{color:var(--red)}
+.ok{color:var(--acc);font-weight:500}
+.saved{font-size:.85rem;color:var(--gold);margin:-4px 0 12px}
+.cur{width:auto}
+.in{max-width:1040px;margin:0 auto;padding:0 16px}
+header.site{border-bottom:1px solid var(--line);background:var(--card)}
+header.site .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
+header.site nav{display:flex;gap:16px}
+header.site nav a{color:var(--mute);text-decoration:none;font-size:.95rem}
+header.site nav a:hover{color:var(--acc)}
+.hero{padding:28px 0 4px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;max-width:18em}
+.hero p{margin:0;color:var(--mute);max-width:38em}
+footer.site{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mute);font-size:.9rem}
+footer.site p{margin:0 0 10px}
+footer.site textarea{min-height:80px;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="site"><div class="in"><a class="brand" href="#top">Мой день</a><nav aria-label="Разделы"><a href="#tasks">Задачи</a><a href="#summary">Итоги</a><a href="#goals">Цели</a></nav></div></header>
+<section class="hero" id="top"><div class="in"><h1>Планируйте день и копите на цели</h1><p>Задачи на каждый день, цели в деньгах с расчётом, сколько откладывать, и итоги дня. Всё работает в браузере, регистрация не нужна.</p></div></section>
+<div class="wrap">
+  <div class="top">
+    <button class="nav" id="prev" aria-label="Предыдущий день">‹</button>
+    <h2 id="dtitle"></h2>
+    <input class="fld" type="date" id="pick" aria-label="Выбрать дату">
+    <button class="nav" id="today">Сегодня</button>
+    <button class="nav" id="next" aria-label="Следующий день">›</button>
+  </div>
+  <div class="cols">
+    <div>
+      <section class="card" id="tasks" aria-label="Задачи">
+        <h2>Задачи дня</h2>
+        <p class="sub" id="tsub"></p>
+        <div class="bar"><i id="prog"></i></div>
+        <ul id="tlist"></ul>
+        <form class="row" id="tform" autocomplete="off">
+          <input class="fld grow" type="text" id="ttxt" placeholder="Новая задача" maxlength="120" aria-label="Текст задачи" required>
+          <button class="btn" type="submit">Добавить</button>
+        </form>
+      </section>
+      <section class="card" id="summary" aria-label="Итоги дня">
+        <h2>Итоги дня</h2>
+        <p class="sub">Что получилось, что не получилось, что взять в завтра.</p>
+        <textarea class="fld" id="note" placeholder="Напишите итоги дня…"></textarea>
+        <p class="sub" id="nsub" style="margin:6px 0 0"></p>
+      </section>
+    </div>
+    <div>
+      <section class="card" id="goals" aria-label="Финансовые цели">
+        <div class="gh"><h2 style="flex:1">Цели в деньгах</h2>
+          <select class="fld cur" id="cur" aria-label="Валюта"><option>₽</option><option>€</option><option>$</option></select></div>
+        <p class="sub">Сколько нужно накопить и к какому сроку.</p>
+        <div class="saved" id="daysaved"></div>
+        <div id="goals"></div>
+        <form class="row" id="gform" autocomplete="off">
+          <input class="fld grow" type="text" id="gname" placeholder="Название цели" maxlength="60" aria-label="Название цели" required>
+          <input class="fld grow" type="number" id="gsum" placeholder="Сумма" min="1" step="any" aria-label="Нужная сумма" required>
+          <input class="fld" type="date" id="gdue" aria-label="Срок (необязательно)">
+          <button class="btn" type="submit">Создать цель</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+<footer class="site"><div class="in">
+<p>Данные хранятся только в вашем браузере. Чтобы перенести их на другое устройство, нажмите «Показать данные», сохраните текст, а на другом устройстве вставьте его и нажмите «Загрузить из текста».</p>
+<div class="row"><button class="btn ghost" id="exp" type="button">Показать данные</button><button class="btn ghost" id="imp" type="button">Загрузить из текста</button></div>
+<textarea class="fld" id="data" aria-label="Данные планировщика" placeholder="Здесь появятся ваши данные или вставьте сюда сохранённый текст"></textarea>
+<p id="dmsg" style="margin:6px 0 0"></p>
+</div></footer>
+<script>
+(function(){
+  var KEY='planner-v1', S={tasks:{},notes:{},goals:[],cur:'₽'};
+  try{ var r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r) for(var k in S) if(r[k]!==undefined) S[k]=r[k]; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+  var $=function(i){return document.getElementById(i)};
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function parse(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+  function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+  var nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+  function money(v){ return nf.format(Math.round(v))+'\u00a0'+S.cur; }
+  var fmtD=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  var fmtS=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  var todayS=iso(new Date()), sel=todayS;
+
+  function renderDay(){
+    $('dtitle').textContent=fmtD.format(parse(sel))+(sel===todayS?' · сегодня':'');
+    $('pick').value=sel;
+    var t=S.tasks[sel]||[], done=t.filter(function(x){return x.done}).length;
+    $('tsub').textContent=t.length?('Выполнено '+done+' из '+t.length):'Задач нет';
+    $('prog').style.width=(t.length?done/t.length*100:0)+'%';
+    $('tlist').innerHTML=t.length?t.map(function(x){
+      return '<li class="task'+(x.done?' done':'')+'"><input type="checkbox" data-id="'+x.id+'"'+(x.done?' checked':'')+' aria-label="Выполнено"><span>'+esc(x.t)+'</span><button class="x" data-del="'+x.id+'" aria-label="Удалить задачу">×</button></li>';
+    }).join(''):'<li class="empty">На этот день ничего не запланировано.</li>';
+    $('note').value=S.notes[sel]||'';
+    $('nsub').textContent='';
+  }
+  function saved(g){ return g.c.reduce(function(a,x){return a+x.a},0); }
+  function renderGoals(){
+    $('cur').value=S.cur;
+    var ds=0; S.goals.forEach(function(g){ g.c.forEach(function(x){ if(x.d===sel) ds+=x.a; }); });
+    $('daysaved').textContent=ds?('За этот день: '+(ds>0?'+':'−')+money(Math.abs(ds))):'';
+    if(!S.goals.length){ $('goals').innerHTML='<p class="empty">Целей пока нет. Создайте первую ниже, например «Отпуск» или «Подушка безопасности».</p>'; return; }
+    $('goals').innerHTML=S.goals.map(function(g){
+      var s=saved(g), left=Math.max(g.target-s,0), pct=Math.min(s/g.target*100,100), hint='', late=false;
+      if(left<=0) hint='<span class="ok">Цель достигнута</span>';
+      else if(g.due){
+        var days=Math.ceil((parse(g.due)-parse(todayS))/864e5);
+        if(days<0){ hint='Срок прошёл '+fmtS.format(parse(g.due))+', осталось '+money(left); late=true; }
+        else if(days===0) hint='Срок сегодня, осталось '+money(left);
+        else hint='До '+fmtS.format(parse(g.due))+' осталось '+days+' дн. Откладывайте около '+money(left/days)+' в день';
+      } else hint='Осталось '+money(left);
+      return '<div class="goal" data-g="'+g.id+'"><div class="gh"><b>'+esc(g.name)+'</b><button class="x" data-gdel="'+g.id+'" aria-label="Удалить цель">×</button></div>'
+        +'<div class="bar gold"><i style="width:'+pct+'%"></i></div>'
+        +'<div class="nums"><span>'+money(s)+' из '+money(g.target)+'</span><span>'+Math.floor(pct)+'%</span></div>'
+        +'<p class="hint'+(late?' late':'')+'">'+hint+'</p>'
+        +'<div class="row"><input class="fld grow" type="number" min="0" step="any" placeholder="Сумма" aria-label="Сумма" data-amt="'+g.id+'">'
+        +'<button class="btn" data-add="'+g.id+'">Отложить</button><button class="btn ghost" data-sub="'+g.id+'">Снять</button></div></div>';
+    }).join('');
+  }
+  function render(){ renderDay(); renderGoals(); }
+  function go(n){ var d=parse(sel); d.setDate(d.getDate()+n); sel=iso(d); render(); }
+
+  $('prev').onclick=function(){go(-1)}; $('next').onclick=function(){go(1)};
+  $('today').onclick=function(){ sel=todayS; render(); };
+  $('pick').onchange=function(){ if(this.value){ sel=this.value; render(); } };
+  $('tform').onsubmit=function(e){
+    e.preventDefault(); var v=$('ttxt').value.trim(); if(!v) return;
+    (S.tasks[sel]=S.tasks[sel]||[]).push({id:uid(),t:v,done:false});
+    $('ttxt').value=''; save(); renderDay(); $('ttxt').focus();
+  };
+  $('tlist').addEventListener('click',function(e){
+    var id=e.target.dataset.del; if(!id) return;
+    S.tasks[sel]=(S.tasks[sel]||[]).filter(function(x){return x.id!==id});
+    if(!S.tasks[sel].length) delete S.tasks[sel];
+    save(); renderDay();
+  });
+  $('tlist').addEventListener('change',function(e){
+    var id=e.target.dataset.id; if(!id) return;
+    (S.tasks[sel]||[]).forEach(function(x){ if(x.id===id) x.done=e.target.checked; });
+    save(); renderDay();
+  });
+  var nt;
+  $('note').addEventListener('input',function(){
+    var v=this.value; if(v.trim()) S.notes[sel]=v; else delete S.notes[sel];
+    save(); $('nsub').textContent='Сохранено'; clearTimeout(nt); nt=setTimeout(function(){$('nsub').textContent='';},1500);
+  });
+  $('cur').onchange=function(){ S.cur=this.value; save(); renderGoals(); };
+  $('gform').onsubmit=function(e){
+    e.preventDefault();
+    var n=$('gname').value.trim(), t=parseFloat($('gsum').value); if(!n||!(t>0)) return;
+    S.goals.push({id:uid(),name:n,target:t,due:$('gdue').value||'',c:[]});
+    this.reset(); save(); renderGoals();
+  };
+  $('goals').addEventListener('click',function(e){
+    var el=e.target, gid=el.dataset.gdel||el.dataset.add||el.dataset.sub; if(!gid) return;
+    if(el.dataset.gdel){ S.goals=S.goals.filter(function(g){return g.id!==gid}); save(); renderGoals(); return; }
+    var inp=document.querySelector('[data-amt="'+gid+'"]'), v=parseFloat(inp.value);
+    if(!(v>0)){ inp.focus(); return; }
+    S.goals.forEach(function(g){ if(g.id===gid) g.c.push({d:sel,a:el.dataset.add?v:-v}); });
+    save(); renderGoals();
+  });
+  var dt=$('data'), ib=$('imp'), armed=false;
+  $('exp').onclick=function(){ dt.value=JSON.stringify(S); dt.focus(); dt.select(); $('dmsg').textContent='Скопируйте этот текст и сохраните его, например, в заметках.'; };
+  dt.addEventListener('input',function(){ armed=false; ib.textContent='Загрузить из текста'; });
+  ib.onclick=function(){
+    var r; try{ r=JSON.parse(dt.value); }catch(e){ $('dmsg').textContent='Не удалось прочитать данные. Вставьте текст целиком.'; return; }
+    if(!r||typeof r!=='object'||!r.tasks||!Array.isArray(r.goals)||!r.goals.every(function(g){return g&&Array.isArray(g.c)})){ $('dmsg').textContent='В тексте нет данных планировщика.'; return; }
+    if(!armed){ armed=true; ib.textContent='Заменить текущие данные?'; return; }
+    S={tasks:r.tasks,notes:r.notes||{},goals:r.goals,cur:r.cur||'₽'}; armed=false; ib.textContent='Загрузить из текста'; save(); render(); $('dmsg').textContent='Данные загружены.';
+  };
+  render();
+})();
+</script>
+</body>
+</html>
